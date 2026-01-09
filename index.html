@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bestie Burger - Build Your Burger</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #fff0f5;
+            color: #ff69b4;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #ff1493;
+        }
+        .subheader {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #ff69b4;
+        }
+        .burger-visual {
+            width: 300px;
+            height: auto;
+            min-height: 100px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        .burger-layer {
+            position: absolute;
+            width: 100%;
+            left: 0;
+            text-align: center;
+            font-size: 1.2em;
+            transition: top 0.3s ease;
+        }
+        #bun-top {
+            top: 10px;
+            color: #cd7f32;
+        }
+        #bun-bottom {
+            bottom: 10px;
+            color: #cd7f32;
+        }
+        .ingredient-section {
+            margin-bottom: 20px;
+        }
+        .price-header {
+            width: 100px;
+            text-align: right;
+            font-size: 1em;
+            color: #ff1493;
+            font-weight: bold;
+            margin-left: auto;
+            margin-bottom: 5px;
+        }
+        .ingredient-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        .ingredient-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 2px solid #ffb6c1;
+            border-radius: 10px;
+            background-color: #fffafa;
+            cursor: pointer;
+        }
+        .ingredient-item:hover {
+            background-color: #ffe6f2;
+        }
+        .ingredient-item input[type="checkbox"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            accent-color: #ff69b4;
+        }
+        .ingredient-item label {
+            flex: 1;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+        }
+        .icon {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            background-color: #ffd700;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8em;
+            color: #333;
+        }
+        .price {
+            width: 100px;
+            text-align: right;
+            font-size: 1em;
+            color: #ff1493;
+            display: none;
+            white-space: nowrap; /* Prevents line break */
+        }
+        .burger-summary {
+            margin-top: 20px;
+            padding: 15px;
+            border: 3px dashed #ff69b4;
+            border-radius: 10px;
+            background-color: #fff0f5;
+            text-align: center;
+        }
+        .burger-summary h2 {
+            margin-top: 0;
+            color: #ff1493;
+        }
+        .summary-list {
+            list-style-type: none;
+            padding: 0;
+            font-size: 1.1em;
+        }
+        .total-section {
+            margin-top: 15px;
+            font-size: 1.2em;
+            color: #ff1493;
+            font-weight: bold;
+            display: none; /* Hidden by default */
+        }
+        .order-btn {
+            display: block;
+            width: 80%;
+            padding: 15px;
+            margin: 20px auto 0;
+            background-color: #ff1493;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.3em;
+            cursor: pointer;
+            text-align: center;
+        }
+        .order-btn:hover {
+            background-color: #c71585;
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            .burger-visual {
+                width: 250px;
+                min-height: 80px;
+            }
+            .price {
+                width: 80px;
+            }
+            .price-header {
+                width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💖 Bestie Burger 💖</h1>
+        <div class="subheader">Build your own Bestie Burger!</div>
+        <div class="burger-visual" id="burgerVisual">
+            <div id="bun-top" class="burger-layer">🍞 Top Bun</div>
+            <div id="bun-bottom" class="burger-layer">🍞 Bottom Bun</div>
+        </div>
+        <div class="ingredient-section">
+            <div class="price-header">Price</div>
+            <div class="ingredient-list">
+                <div class="ingredient-item">
+                    <input type="checkbox" id="cheese" value="Cheese" data-price="1 Kiss 😘" data-layer="🧀 Cheese">
+                    <label for="cheese"><span class="icon">🧀</span> Cheese</label>
+                    <span class="price" id="price-cheese"></span>
+                </div>
+                <div class="ingredient-item">
+                    <input type="checkbox" id="raw-onions" value="Raw Onions" data-price="1 Kiss 😘" data-layer="🧅 Raw Onions">
+                    <label for="raw-onions"><span class="icon">🧅</span> Raw Onions</label>
+                    <span class="price" id="price-raw-onions"></span>
+                </div>
+                <div class="ingredient-item">
+                    <input type="checkbox" id="sauteed-onions" value="Sauteed Onions" data-price="1 Kiss 😘" data-layer="🍳 Sauteed Onions">
+                    <label for="sauteed-onions"><span class="icon">🍳</span> Sauteed Onions</label>
+                    <span class="price" id="price-sauteed-onions"></span>
+                </div>
+                <div class="ingredient-item">
+                    <input type="checkbox" id="tomatoes" value="Tomatoes" data-price="1 Kiss 😘" data-layer="🍅 Tomatoes">
+                    <label for="tomatoes"><span class="icon">🍅</span> Tomatoes</label>
+                    <span class="price" id="price-tomatoes"></span>
+                </div>
+                <div class="ingredient-item">
+                    <input type="checkbox" id="lettuce" value="Lettuce" data-price="1 Kiss 😘" data-layer="🥬 Lettuce">
+                    <label for="lettuce"><span class="icon">🥬</span> Lettuce</label>
+                    <span class="price" id="price-lettuce"></span>
+                </div>
+                <div class="ingredient-item">
+                    <input type="checkbox" id="pickles" value="Pickles" data-price="1 Kiss 😘" data-layer="🥒 Pickles">
+                    <label for="pickles"><span class="icon">🥒</span> Pickles</label>
+                    <span class="price" id="price-pickles"></span>
+                </div>
+                <div class="ingredient-item">
+                    <input type="checkbox" id="beef" value="Beef Patty" data-price="Rawdogging 🍆" data-layer="🥩 Beef Patty">
+                    <label for="beef"><span class="icon">🥩</span> Beef Patty</label>
+                    <span class="price" id="price-beef"></span>
+                </div>
+            </div>
+        </div>
+        <div class="burger-summary">
+            <h2>Your Bestie Burger</h2>
+            <ul class="summary-list" id="summary">
+                <li>Top Bun (default)</li>
+                <li>Bottom Bun (default)</li>
+            </ul>
+            <div class="total-section" id="total-price"></div>
+        </div>
+        <form id="orderForm" action="https://usebasin.com/f/2b4fee258ce7" method="POST" style="display: none;">
+            <input type="hidden" name="order" id="orderData">
+        </form>
+        <button class="order-btn" onclick="placeOrder()">Place Order 🍔💖</button>
+    </div>
+
+    <script>
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const summaryList = document.getElementById('summary');
+        const burgerVisual = document.getElementById('burgerVisual');
+        const totalPriceElement = document.getElementById('total-price');
+        const orderForm = document.getElementById('orderForm');
+        const orderDataInput = document.getElementById('orderData');
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                updateSummary();
+                updateBurgerVisual();
+                updatePrice(checkbox);
+                updateTotalPrice();
+            });
+        });
+
+        function updatePrice(checkbox) {
+            const priceElement = document.getElementById(`price-${checkbox.id}`);
+            if (checkbox.checked) {
+                priceElement.textContent = checkbox.getAttribute('data-price');
+                priceElement.style.display = 'block';
+            } else {
+                priceElement.style.display = 'none';
+            }
+        }
+
+        function updateSummary() {
+            summaryList.innerHTML = '<li>Top Bun (default)</li>';
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = checkbox.value;
+                    summaryList.appendChild(listItem);
+                }
+            });
+            summaryList.innerHTML += '<li>Bottom Bun (default)</li>';
+        }
+
+        function updateBurgerVisual() {
+            burgerVisual.innerHTML = '<div id="bun-top" class="burger-layer">🍞 Top Bun</div>';
+            let layerHeight = 30; // Height per ingredient layer
+            let baseHeight = 60; // Base height for buns with no ingredients
+            let currentTop = 30; // Starting position for first ingredient
+            let selectedCount = 0;
+
+            // Count selected ingredients
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedCount++;
+                    const layerDiv = document.createElement('div');
+                    layerDiv.className = 'burger-layer';
+                    layerDiv.style.top = `${currentTop}px`;
+                    layerDiv.textContent = checkbox.getAttribute('data-layer');
+                    burgerVisual.appendChild(layerDiv);
+                    currentTop += layerHeight;
+                }
+            });
+
+            // Adjust the bottom bun position based on selected ingredients
+            const totalBurgerHeight = baseHeight + (selectedCount * layerHeight);
+            burgerVisual.style.height = `${totalBurgerHeight}px`;
+            burgerVisual.innerHTML += `<div id="bun-bottom" class="burger-layer" style="top: ${currentTop}px;">🍞 Bottom Bun</div>`;
+        }
+
+        function updateTotalPrice() {
+            let kissCount = 0;
+            let hasRawdogging = false;
+
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    const price = checkbox.getAttribute('data-price');
+                    if (price === "1 Kiss 😘") {
+                        kissCount++;
+                    } else if (price === "Rawdogging 🍆") {
+                        hasRawdogging = true;
+                    }
+                }
+            });
+
+            if (kissCount > 0 || hasRawdogging) {
+                let totalText = "";
+                if (kissCount > 0) {
+                    totalText = `Total: ${kissCount} Kiss${kissCount !== 1 ? 'es' : ''}`;
+                }
+                if (hasRawdogging) {
+                    totalText += totalText ? " + Rawdogging 🍆" : "Total: Rawdogging 🍆";
+                }
+                totalPriceElement.textContent = totalText;
+                totalPriceElement.style.display = 'block';
+            } else {
+                totalPriceElement.style.display = 'none';
+            }
+        }
+
+        function placeOrder() {
+            // Gather order details
+            const selectedIngredients = Array.from(checkboxes)
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => checkbox.value);
+            let orderSummary = 'Your Bestie Burger with Top Bun and Bottom Bun';
+            if (selectedIngredients.length > 0) {
+                orderSummary += ' plus ' + selectedIngredients.join(', ');
+            }
+            // Set order data to hidden input field
+            orderDataInput.value = orderSummary;
+            // Submit the form to Basin
+            orderForm.submit();
+        }
+
+        // Initial call to set burger visual height correctly
+        updateBurgerVisual();
+    </script>
+</body>
+</html>
